@@ -14,14 +14,14 @@
         <!-- Logo -->
         <div class="d-flex col-1 justify-content-center">
             <a href="index.html">
-                <img src="../src/media/img/logo.png" id="logo" alt="logo">
+                <img src="../media/img/logo.png" id="logo" alt="logo">
             </a>
         </div>
-
         <!-- Barra de búsqueda -->
         <div id="search-bar" class="d-flex col-8 justify-content-center">
             <search class="w-100">
-                <form class="d-flex align-items-center justify-content-center"><!--TODO: Poner action=""-->
+                <form class="d-flex align-items-center justify-content-center">
+                    <!--TODO: Poner action=""-->
                     <!-- Desplegables de Categorías (Uno para versión móvil y otro para versión escritorio) -->
                     <div id="dropdown-menu-sm" class="dropdown">
                         <button id="btn-burger" type="button" class="d-flex align-items-center search-bar-item border-0 rounded-start-pill px-3 btn btn-secondary text-black" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -49,7 +49,7 @@
                     </div>
 
                     <!--TODO Meter validación de formulario a la barra de búsqueda-->
-                    <input id="input-search" type="text" placeholder="Buscar" class="search-bar-item border-0" aria-label="Campo de búsqueda">
+                    <input id="input-search" type="text" placeholder="Buscar" class="search-bar-item border-0" alt="Campo de búsqueda">
                     <button id="btn-search" class="d-flex align-items-center search-bar-item border-0 rounded-end-pill px-3 btn btn-secondary text-black" type="submit">
                         <i class="bi bi-search-heart"></i>
                     </button>
@@ -71,7 +71,24 @@
         </div>
     </header>
     <main>
-        <img src="../src/media/img/index.jpeg" alt="VIVEROS HERNÁNDEZ. Cultivando belleza, desde 1985" class="m-0">
+        <audio autoplay loop id="miAudio" src="../media/audio/birds-audio.mp3">Tu navegador no soporta audio.</audio>
+        <button type="button" id="btnMute" aria-label="Activar sonido" aria-pressed="true">
+            <i id="iconoMute" class="bi bi-volume-mute-fill"></i>
+        </button>
+        <p id="mensaje">Pulsa Play para escuchar.</p>
+        <canvas id="lienzo" width="200" height="40" aria-hidden="true"></canvas>
+
+        <!-- Foto principal: quitamos loading="lazy" para que cargue al instante -->
+        <picture>
+            <!-- En pantallas hasta 768px usa mobile-index.jpeg -->
+            <source media="(max-width: 768px)" srcset="../media/img/mobile-index.jpeg">
+            <!-- En pantallas mayores usa index.jpeg -->
+            <source media="(min-width: 769px)" srcset="../media/img/index.jpeg">
+
+            <!-- Plan B en JPG + width y height para reservar el hueco sin saltos -->
+            <img src="../media/img/index.jpeg" alt="VIVEROS HERNÁNDEZ. Cultivando belleza, desde 1985" width="1920" height="560" class="w-100 h-auto m-0">
+        </picture>
+
         <div class="row mx-3">
             <div class="col-9">
                 <section id="best-sold">
@@ -79,8 +96,7 @@
                     <div class="d-flex flex-wrap justify-content-center">
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <!--TODO: typescript meter aria-label con el nombre del producto-->
-                                <img class="rounded-top img-card" src="../src/media/img/planta1.jpg" aria-label="Calathea roseopicta" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta1.jpg" alt="Calathea roseopicta" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Calathea roseopicta </h2>
                                 <p class="px-3 fw-bold card-price">14,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -88,7 +104,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta2.jpg" aria-label="Fittonia albivenis" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta2.jpg" alt="Fittonia albivenis" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Fittonia albivenis</h2>
                                 <p class="px-3 fw-bold card-price">6,50€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -96,7 +112,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta3.jpg" aria-label="Syngonium podophyllum" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta3.jpg" alt="Syngonium podophyllum" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Syngonium podophyllum </h2>
                                 <p class="px-3 fw-bold card-price">9,99€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -104,7 +120,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta4.jpg" aria-label="Aglaonema" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta4.jpg" alt="Aglaonema" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Aglaonema</h2>
                                 <p class="px-3 fw-bold card-price">16,65€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -112,7 +128,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta5.jpg" aria-label="Euphorbia pulcherrima" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta5.jpg" alt="Euphorbia pulcherrima" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Euphorbia pulcherrima</h2>
                                 <p class="px-3 fw-bold card-price">8,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exterioresexteriores.</p>
@@ -120,16 +136,16 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta6.jpg" aria-label="Peperomia caperata" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta6.jpg" alt="Peperomia caperata" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Peperomia caperata </h2>
                                 <p class="px-3 fw-bold card-price">7,95€</p>
-                                <p class="px-3 pt-0 mb-0 text-truncate card-description">Dale vida a tu espacio, una planta de floración abundante y colores vibrantes. Es perfecta tanto para terrazas y balcones como para interiores luminosos, destacando por su elegancia natural y su capacidad para
-                                    transformar cualquier rincón.</p>
+                                <p class="px-3 pt-0 mb-0 text-truncate card-description">Dale vida a tu espacio, una planta de floración abundante y colores vibrantes. Es perfecta tanto para terrazas y balcones como para interiores luminosos, destacando por su elegancia natural y su capacidad para transformar
+                                    cualquier rincón.</p>
                             </article>
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta7.jpg" aria-label="Calathea makoyana" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta7.jpg" alt="Calathea makoyana" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Calathea makoyana </h2>
                                 <p class="px-3 fw-bold card-price">14,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -137,7 +153,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta8.jpg" aria-label="Calathea makoyana" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta8.jpg" alt="Oxalis triangularis" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Oxalis triangularis</h2>
                                 <p class="px-3 fw-bold card-price">8,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -145,7 +161,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta9.jpg" aria-label="Calathea makoyana" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta9.jpg" alt="Echeveria" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Echeveria</h2>
                                 <p class="px-3 fw-bold card-price">4,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -153,7 +169,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta10.jpg" aria-label="Calathea makoyana" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta10.jpg" alt="Calathea lancifolia" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Calathea lancifolia</h2>
                                 <p class="px-3 fw-bold card-price">13,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -161,7 +177,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta11.jpg" aria-label="Calathea makoyana" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta11.jpg" alt="Tradescantia zebrina" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Tradescantia zebrina</h2>
                                 <p class="px-3 fw-bold card-price">6,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -169,7 +185,7 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta12.jpg" aria-label="Calathea makoyana" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta12.jpg" alt="Pilea peperomioides" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Pilea peperomioides</h2>
                                 <p class="px-3 fw-bold card-price">9,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
@@ -177,28 +193,28 @@
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta13.jpg" aria-label="Calathea makoyana" width="100" height="100">
-                                <h2 class="p-3 pb-0 mb-1 card-title">Calathea ornata </h2>
+                                <img class="rounded-top img-card" src="../media/img/planta13.jpg" alt="Calathea ornata" width="100" height="100">
+                                <h2 class="p-3 pb-0 mb-1 card-title">Calathea ornata</h2>
                                 <p class="px-3 fw-bold card-price">15,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
                             </article>
                         </a>
                         <a href="" class="text-decoration-none text-black">
                             <article class=" rounded shadow-sm mx-5 my-4">
-                                <img class="rounded-top img-card" src="../src/media/img/planta14.jpg" aria-label="Calathea makoyana" width="100" height="100">
+                                <img class="rounded-top img-card" src="../media/img/planta14.jpg" alt="Coleus scutellarioides" width="100" height="100">
                                 <h2 class="p-3 pb-0 mb-1 card-title">Coleus scutellarioides</h2>
                                 <p class="px-3 fw-bold card-price">4,95€</p>
                                 <p class="px-3 pt-0 mb-0 text-truncate card-description">Planta ideal para interiores y exteriores.</p>
                             </article>
                         </a>
-                        
+
                     </div>
                 </section>
             </div>
             <div class="col-3">
                 <aside class="position-sticky sticky-top mt-5">
                     <a href="">
-                        <img src="../src/media/img/add.jpeg" alt="anuncio" class="img-fluid shadow-sm rounded mt-4">
+                        <img src="../media/img/add.jpeg" alt="anuncio" class="img-fluid shadow-sm rounded mt-4">
                     </a>
                 </aside>
             </div>
