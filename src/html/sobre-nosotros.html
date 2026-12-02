@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre nosotros</title>
+</head>
+
+<body>
+    <!-- Vídeo de portada: silenciado para arrancar solo y con tamaño fijo -->
+    <video autoplay muted loop playsinline poster="assets/media/portada.webp" width="1280" height="720">
+    <!-- 1ª opción: formato moderno que pesa menos -->
+    <source src="../media/" type="video/webm">
+    <!-- 2ª opción (Plan B): compatible con casi todos los dispositivos -->
+    <source src="assets/media/hero.mp4" type="video/mp4">
+    <!-- Respaldo accesible por si el navegador no soporta vídeo -->
+    <p>Tu navegador no reproduce vídeo. <a href="assets/media/hero.mp4">Descárgalo aquí</a>.</p>
+    </video>
+</body>
+
+</html>
